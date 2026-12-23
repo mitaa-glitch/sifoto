@@ -1,3 +1,4 @@
+import BuatPesanan from "./pages/BuatPesanan";
 import { Routes, Route, Link } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Home from './pages/Home'
@@ -15,6 +16,7 @@ function Navbar() {
         {session ? (
           <>
             <span className="text-slate-600">{profile?.nama}</span>
+            <Link to="/pesan" className="text-slate-700">Pesan</Link>
             <Link to="/dashboard" className="text-slate-700">Dashboard</Link>
             <button onClick={signOut} className="rounded-lg border border-slate-300 px-3 py-1.5">
               Keluar
@@ -42,6 +44,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/pesan" element={<BuatPesanan />} />
       </Routes>
     </div>
   )
