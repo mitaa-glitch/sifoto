@@ -1,37 +1,48 @@
-import { useEffect, useState } from 'react'
-import { supabase } from './lib/supabase'
+import { Routes, Route, Link } from 'react-router-dom'
+import { useAuth } from './context/AuthContext'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Dashboard from './pages/Dashboard'
 
-function App() {
-  const [paket, setPaket] = useState([])
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    supabase
-      .from('paket')
-      .select('*')
-      .order('harga')
-      .then(({ data, error }) => {
-        if (error) setError(error.message)
-        else setPaket(data)
-      })
-  }, [])
+function Navbar() {
+  const { session, profile, signOut } = useAuth()
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
-      <h1 className="text-3xl font-bold text-slate-900">SIFOTO</h1>
-      <p className="mt-1 text-slate-500">Tes koneksi database</p>
-      {error && <p className="mt-4 text-red-600">Error: {error}</p>}
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {paket.map((p) => (
-          <div key={p.id_paket} className="rounded-2xl bg-white p-6 shadow">
-            <h2 className="text-xl font-semibold">{p.nama_paket}</h2>
-            <p className="mt-2 text-sm text-slate-600">{p.deskripsi}</p>
-            <p className="mt-4 font-bold text-indigo-600">
-              Rp {Number(p.harga).toLocaleString('id-ID')}
-            </p>
-          </div>
-        ))}
+    <nav className="flex items-center justify-between bg-white px-8 py-4 shadow-sm">
+      <Link to="/" className="text-xl font-bold text-indigo-600">SIFOTO</Link>
+      <div className="flex items-center gap-4 text-sm">
+        {session ? (
+          <>
+            <span className="text-slate-600">{profile?.nama}</span>
+            <Link to="/dashboard" className="text-slate-700">Dashboard</Link>
+            <button onClick={signOut} className="rounded-lg border border-slate-300 px-3 py-1.5">
+              Keluar
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login" className="text-slate-700">Masuk</Link>
+            <Link to="/register" className="rounded-lg bg-indigo-600 px-4 py-2 text-white">
+              Daftar
+            </Link>
+          </>
+        )}
       </div>
+    </nav>
+  )
+}
+
+function App() {
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
     </div>
   )
 }
