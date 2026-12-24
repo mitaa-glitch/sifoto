@@ -99,7 +99,7 @@ function Beranda() {
 
 function App() {
   const { pathname } = useLocation();
-  const tanpaKotak = ["/", "/login", "/register", "/paket", "/pesan", "/pesanan", "/hasil"].includes(pathname);
+  const tanpaKotak = pathname !== "/dashboard";
 
   return (
     <div className="min-h-screen bg-[#2a070a] bg-[radial-gradient(ellipse_at_top,#5a1218,#2a070a_70%)]">
