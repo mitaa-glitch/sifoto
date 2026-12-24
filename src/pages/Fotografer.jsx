@@ -15,6 +15,7 @@ export default function Fotografer() {
   const [filter, setFilter] = useState("");
   const [pesan, setPesan] = useState("");
   const [sibuk, setSibuk] = useState(false);
+  const [status, setStatus] = useState({ id: null, teks: "" });
   const idSaya = session?.user?.id;
 
   const muat = useCallback(async () => {
@@ -71,7 +72,7 @@ export default function Fotografer() {
   async function unggah(idPesanan, file) {
     if (!file) return;
     setSibuk(true);
-    setPesan("Mengunggah...");
+    setStatus({ id: idPesanan, teks: "Mengunggah..." });
     const path = buatPath(idPesanan, file);
     let { error } = await supabase.storage.from("foto-mentah").upload(path, file);
     if (!error) {
@@ -82,8 +83,8 @@ export default function Fotografer() {
       }));
     }
     setSibuk(false);
-    setPesan(error ? `Unggah gagal: ${error.message}` : "Foto mentah tersimpan.");
     await muat();
+    setStatus({ id: idPesanan, teks: error ? `Unggah gagal: ${error.message}` : "Foto mentah tersimpan." });
   }
 
   const tampil = jadwal.filter((j) => !filter || j.tanggal === filter);
@@ -147,6 +148,9 @@ export default function Fotografer() {
                     className="mt-1 block w-full file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-white"
                   />
                 </label>
+                {status.id === p.id_pesanan && (
+                  <p role="status" className="text-sm text-slate-600">{status.teks}</p>
+                )}
               </div>
             )}
           </article>

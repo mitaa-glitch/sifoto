@@ -9,6 +9,7 @@ import PesananSaya from "./pages/PesananSaya";
 import Admin from "./pages/Admin";
 import Fotografer from "./pages/Fotografer";
 import Editor from "./pages/Editor";
+import HasilFoto from "./pages/HasilFoto";
 
 function Navbar() {
   const { session, profile, signOut } = useAuth()
@@ -20,8 +21,13 @@ function Navbar() {
         {session ? (
           <>
             <span className="text-slate-600">{profile?.nama}</span>
-            <Link to="/pesan" className="text-slate-700">Pesan</Link>
-            <Link to="/pesanan" className="text-slate-700">Pesanan Saya</Link>
+            {profile?.role === "customer" && (
+              <>
+                <Link to="/pesan" className="text-slate-700">Pesan</Link>
+                <Link to="/pesanan" className="text-slate-700">Pesanan Saya</Link>
+                <Link to="/hasil" className="text-slate-700">Hasil Foto</Link>
+              </>
+            )}
             {profile?.role === "admin" && <Link to="/admin" className="text-slate-700">Kelola</Link>}
             {profile?.role === "fotografer" && <Link to="/fotografer" className="text-slate-700">Jadwal</Link>}
             {profile?.role === "editor" && <Link to="/editor" className="text-slate-700">Edit Foto</Link>}
@@ -57,6 +63,7 @@ function App() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/fotografer" element={<Fotografer />} />
         <Route path="/editor" element={<Editor />} />
+        <Route path="/hasil" element={<HasilFoto />} />
       </Routes>
     </div>
   )

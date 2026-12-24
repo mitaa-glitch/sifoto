@@ -10,8 +10,10 @@ export default function Editor() {
   const { session, profile, loading } = useAuth();
   const [foto, setFoto] = useState([]);
   const [catatan, setCatatan] = useState({});
+  const [berkas, setBerkas] = useState({});
   const [pesan, setPesan] = useState("");
   const [sibuk, setSibuk] = useState(false);
+  const [pesanUntuk, setPesanUntuk] = useState(null);
 
   const muat = useCallback(async () => {
     if (profile?.role !== "editor") return;
@@ -43,8 +45,13 @@ export default function Editor() {
   if (!session) return <Navigate to="/login" replace />;
   if (profile?.role !== "editor") return <Navigate to="/dashboard" replace />;
 
-  async function unggah(f, file) {
-    if (!file) return;
+  async function unggah(f) {
+    const file = berkas[f.id_foto_mentah];
+    if (!file) {
+      setPesan("Pilih file hasil edit dulu.");
+      return;
+    }
+    setPesanUntuk(f.id_foto_mentah);
     setSibuk(true);
     setPesan("Mengunggah...");
     const path = buatPath(f, file);
@@ -59,14 +66,17 @@ export default function Editor() {
     }
     setSibuk(false);
     setPesan(error ? `Unggah gagal: ${error.message}` : "Hasil edit tersimpan.");
+    if (!error) {
+      setBerkas((lama) => ({ ...lama, [f.id_foto_mentah]: null }));
+      setCatatan((lama) => ({ ...lama, [f.id_foto_mentah]: "" }));
+    }
     await muat();
   }
 
   return (
     <main className="mx-auto max-w-2xl space-y-4 px-4 py-10">
       <h1 className="text-2xl font-bold">Foto mentah</h1>
-      {pesan && <p role="status" className="text-slate-600">{pesan}</p>}
-      {foto.length === 0 && <p className="text-slate-500">Belum ada foto mentah.</p>}
+      {foto.length === 0 && <p className="text-slate-500">{pesan || "Belum ada foto mentah."}</p>}
 
       {foto.map((f) => (
         <article key={f.id_foto_mentah} className="space-y-3 rounded-2xl bg-white p-6 shadow">
@@ -88,13 +98,20 @@ export default function Editor() {
               type="file"
               accept="image/jpeg,image/png"
               disabled={sibuk}
-              onChange={(e) => {
-                unggah(f, e.target.files[0]);
-                e.target.value = "";
-              }}
+              key={f.hasil_edit?.length}
+              onChange={(e) => setBerkas({ ...berkas, [f.id_foto_mentah]: e.target.files[0] })}
               className="mt-1 block w-full file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-white"
             />
           </label>
+          <button
+            type="button"
+            disabled={sibuk || !berkas[f.id_foto_mentah]}
+            onClick={() => unggah(f)}
+            className="rounded-lg bg-indigo-600 px-4 py-2 text-white disabled:opacity-60"
+          >
+            Simpan
+          </button>
+          {pesanUntuk === f.id_foto_mentah && <p role="status" className="text-sm text-slate-600">{pesan}</p>}
         </article>
       ))}
     </main>
