@@ -17,7 +17,7 @@ function Navbar() {
   return (
     <nav className="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-4 shadow-sm sm:px-8">
       <Link to="/" className="text-xl font-bold text-indigo-600">SIFOTO</Link>
-      <div className="flex items-center gap-4 text-sm">
+      <div className="flex flex-wrap items-center gap-4 text-sm">
         {session ? (
           <>
             <span className="text-slate-600">{profile?.nama}</span>
@@ -51,7 +51,7 @@ function Navbar() {
 
 function App() {
   return (
-    <div className="flex flex-wrap items-center gap-4 text-sm">
+    <div className="min-h-screen bg-slate-50">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
