@@ -3,7 +3,11 @@ import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 
-const ikon = ["📷", "🎓", "💍", "📦"];
+const foto = {
+  Basic: ["/paket/basic.jpg", "object-left"],
+  Standard: ["/paket/wisuda.jpg", "object-center"],
+  Premium: ["/paket/prewedding.jpg", "object-[90%_center]"],
+};
 
 export default function Home() {
   const { session, profile } = useAuth();
@@ -34,15 +38,23 @@ export default function Home() {
         <p className="mt-4 text-[#d9b8ab]">Paket belum tersedia.</p>
       )}
       <div className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-        {paket.map((p, i) => (
+        {paket.map((p) => (
           <div
             key={p.id_paket}
             className="flex flex-col rounded-sm bg-[#e8dcc4] p-3 shadow-xl odd:-rotate-1 even:rotate-1"
           >
             <div className="bg-[#fffdf2] p-1 pb-3 shadow">
-              <div className="flex h-24 items-center justify-center bg-gradient-to-br from-[#d2b090] to-[#5a302c] text-3xl">
-                {ikon[i % ikon.length]}
-              </div>
+              {foto[p.nama_paket] ? (
+                <img
+                  src={foto[p.nama_paket][0]}
+                  alt={`Contoh foto paket ${p.nama_paket}`}
+                  className={`aspect-[4/3] w-full object-cover ${foto[p.nama_paket][1]}`}
+                />
+              ) : (
+                <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-[#d2b090] to-[#5a302c] text-3xl">
+                  📷
+                </div>
+              )}
             </div>
             <h2 className="mt-3 font-judul text-lg font-bold italic text-[#7a1a20]">
               {p.nama_paket}
