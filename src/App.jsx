@@ -6,6 +6,7 @@ import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import BuatPesanan from "./pages/BuatPesanan";
 import PesananSaya from "./pages/PesananSaya";
+import Admin from "./pages/Admin";
 
 function Navbar() {
   const { session, profile, signOut } = useAuth()
@@ -19,6 +20,7 @@ function Navbar() {
             <span className="text-slate-600">{profile?.nama}</span>
             <Link to="/pesan" className="text-slate-700">Pesan</Link>
             <Link to="/pesanan" className="text-slate-700">Pesanan Saya</Link>
+            {profile?.role === "admin" && <Link to="/admin" className="text-slate-700">Kelola</Link>}
             <Link to="/dashboard" className="text-slate-700">Dashboard</Link>
             <button onClick={signOut} className="rounded-lg border border-slate-300 px-3 py-1.5">
               Keluar
@@ -48,6 +50,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/pesan" element={<BuatPesanan />} />
         <Route path="/pesanan" element={<PesananSaya />} />
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </div>
   )
