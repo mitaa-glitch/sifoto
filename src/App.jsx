@@ -15,7 +15,7 @@ function Navbar() {
   const { session, profile, signOut } = useAuth()
 
   return (
-    <nav className="flex items-center justify-between bg-white px-8 py-4 shadow-sm">
+    <nav className="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-4 shadow-sm sm:px-8">
       <Link to="/" className="text-xl font-bold text-indigo-600">SIFOTO</Link>
       <div className="flex items-center gap-4 text-sm">
         {session ? (
@@ -51,7 +51,7 @@ function Navbar() {
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="flex flex-wrap items-center gap-4 text-sm">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

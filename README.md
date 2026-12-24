@@ -1,16 +1,50 @@
-# React + Vite
+# SIFOTO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistem Informasi Pemesanan Jasa Fotografi. Tugas kelompok mata kuliah Rekayasa Perangkat Lunak, S1 Teknologi Informasi, Universitas Telkom.
 
-Currently, two official plugins are available:
+**Link aplikasi:** https://sifoto-drab.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Anggota
 
-## React Compiler
+- Sellamita Yusnur
+- Shofwa Leila Karima
+- Adinda Ira Natasya
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fitur per Role
 
-## Expanding the ESLint configuration
+| Role | Fitur |
+| --- | --- |
+| Customer | Registrasi, login, lihat paket, buat pesanan, unggah bukti bayar, lihat status, lihat hasil edit |
+| Admin | Konfirmasi atau tolak pesanan, validasi pembayaran |
+| Fotografer | Kirim ketersediaan jadwal, lihat detail pesanan, unggah foto mentah |
+| Editor | Lihat foto mentah, unggah hasil edit beserta catatan |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Teknologi
+
+- React (Vite), React Router, Tailwind CSS v4
+- Supabase (PostgreSQL, Auth, Storage, Row Level Security)
+- Vercel untuk hosting
+
+## Cara Menjalankan
+
+1. Clone repository ini.
+2. Jalankan `npm install`.
+3. Buat file `.env.local` di folder utama:
+
+```
+VITE_SUPABASE_URL=isi_url_proyek_supabase
+VITE_SUPABASE_ANON_KEY=isi_publishable_key
+```
+
+4. Jalankan `npm run dev`, lalu buka http://localhost:5173.
+
+Aplikasi membutuhkan proyek Supabase yang sudah berisi tabel, policy, dan bucket SIFOTO.
+
+## Akun
+
+Pendaftaran lewat aplikasi otomatis menjadi customer. Role admin, fotografer, dan editor diatur oleh pengelola database.
+
+## Keterbatasan
+
+- Backup harian otomatis (NFR-08) belum tersedia karena memakai Supabase paket Free.
+- Konfirmasi email dinonaktifkan untuk memudahkan pengujian.
