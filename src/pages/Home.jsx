@@ -1,41 +1,70 @@
-import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase'
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { supabase } from "../lib/supabase";
+import { useAuth } from "../context/AuthContext";
+
+const ikon = ["📷", "🎓", "💍", "📦"];
 
 export default function Home() {
-  const [paket, setPaket] = useState([])
-  const [error, setError] = useState(null)
+  const { session, profile } = useAuth();
+  const [paket, setPaket] = useState([]);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     supabase
-      .from('paket')
-      .select('*')
-      .order('harga')
+      .from("paket")
+      .select("*")
+      .order("harga")
       .then(({ data, error }) => {
-        if (error) setError(error.message)
-        else setPaket(data)
-      })
-  }, [])
+        if (error) setError(error.message);
+        else setPaket(data);
+      });
+  }, []);
+
+  const bisaPesan = !session || profile?.role === "customer";
 
   return (
-    <div className="mx-auto max-w-5xl p-8">
-      <h1 className="text-3xl font-bold text-slate-900">Paket Foto</h1>
-      <p className="mt-1 text-slate-500">Pilih paket sesi foto yang sesuai kebutuhanmu.</p>
-      {error && <p className="mt-4 text-red-600">Error: {error}</p>}
+    <div>
+      <h1 className="font-judul text-3xl font-bold italic text-[#f3e9da]">Pilih Paket Foto</h1>
+      <p className="mt-1 font-mono text-xs uppercase tracking-widest text-[#d9b8ab]">
+        Sesuaikan dengan kebutuhanmu
+      </p>
+      {error && <p className="mt-4 text-[#ffb4b4]">Error: {error}</p>}
       {!error && paket.length === 0 && (
-        <p className="mt-4 text-slate-500">Paket belum tersedia.</p>
+        <p className="mt-4 text-[#d9b8ab]">Paket belum tersedia.</p>
       )}
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {paket.map((p) => (
-          <div key={p.id_paket} className="rounded-2xl bg-white p-6 shadow">
-            <h2 className="text-xl font-semibold">{p.nama_paket}</h2>
-            <p className="mt-1 text-xs text-slate-400">{p.durasi} jam</p>
-            <p className="mt-2 text-sm text-slate-600">{p.deskripsi}</p>
-            <p className="mt-4 font-bold text-indigo-600">
-              Rp {Number(p.harga).toLocaleString('id-ID')}
-            </p>
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+        {paket.map((p, i) => (
+          <div
+            key={p.id_paket}
+            className="flex flex-col rounded-sm bg-[#e8dcc4] p-3 shadow-xl odd:-rotate-1 even:rotate-1"
+          >
+            <div className="bg-[#fffdf2] p-1 pb-3 shadow">
+              <div className="flex h-24 items-center justify-center bg-gradient-to-br from-[#d2b090] to-[#5a302c] text-3xl">
+                {ikon[i % ikon.length]}
+              </div>
+            </div>
+            <h2 className="mt-3 font-judul text-lg font-bold italic text-[#7a1a20]">
+              {p.nama_paket}
+            </h2>
+            <p className="font-mono text-xs text-[#8a6f62]">{p.durasi} jam</p>
+            <p className="mt-3 flex-1 font-mono text-xs text-[#6b5248]">{p.deskripsi}</p>
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <p className="font-mono text-sm font-bold text-[#7a1a20]">
+                Rp {Number(p.harga).toLocaleString("id-ID")}
+              </p>
+              {bisaPesan && (
+                <Link
+                  to={session ? "/pesan" : "/login"}
+                  className="rounded-sm bg-[#7a1a20] px-3 py-2 font-mono text-xs font-bold uppercase tracking-widest text-[#f3e9da]"
+                >
+                  Pesan
+                </Link>
+              )}
+            </div>
           </div>
         ))}
       </div>
     </div>
-  )
+  );
 }
