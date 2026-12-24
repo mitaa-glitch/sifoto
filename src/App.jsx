@@ -41,11 +41,13 @@ function Header() {
         Photography · Booking Studio · Pemesanan Jasa Fotografi
       </p>
       {session && (
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-6 border-y border-[#8f2f34] py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#d9b8ab]">
-          <span>Halo, {profile?.nama}</span>
+        <div className="mt-4 flex items-center justify-between gap-4 border-y border-[#8f2f34] px-2 py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#d9b8ab]">
+          <span className="text-left">
+            Halo, {profile?.nama} · {profile?.role}
+          </span>
           <button
             onClick={signOut}
-            className="cursor-pointer font-bold uppercase tracking-[0.2em] text-[#f3e9da]"
+            className="shrink-0 cursor-pointer font-bold uppercase tracking-[0.2em] text-[#f3e9da]"
           >
             Keluar
           </button>
@@ -73,7 +75,6 @@ function Tabs() {
           {profile?.role === "admin" && <Tab to="/admin">Kelola</Tab>}
           {profile?.role === "fotografer" && <Tab to="/fotografer">Jadwal</Tab>}
           {profile?.role === "editor" && <Tab to="/editor">Edit Foto</Tab>}
-          <Tab to="/dashboard">Dashboard</Tab>
         </>
       ) : (
         <>
@@ -88,16 +89,17 @@ function Tabs() {
 
 function Beranda() {
   const { session, profile, loading } = useAuth();
+  const halaman = { admin: "/admin", fotografer: "/fotografer", editor: "/editor" };
 
   if (loading) return <p className="text-[#f3e9da]">Memuat...</p>;
   if (!session) return <Navigate to="/login" replace />;
-  if (profile?.role !== "customer") return <Navigate to="/dashboard" replace />;
+  if (halaman[profile?.role]) return <Navigate to={halaman[profile.role]} replace />;
   return <Home />;
 }
 
 function App() {
   const { pathname } = useLocation();
-  const tanpaKotak = ["/", "/login", "/register", "/paket"].includes(pathname);
+  const tanpaKotak = ["/", "/login", "/register", "/paket", "/pesan", "/pesanan", "/hasil"].includes(pathname);
 
   return (
     <div className="min-h-screen bg-[#2a070a] bg-[radial-gradient(ellipse_at_top,#5a1218,#2a070a_70%)]">

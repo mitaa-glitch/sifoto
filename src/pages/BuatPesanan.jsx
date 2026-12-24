@@ -69,17 +69,21 @@ export default function BuatPesanan() {
     setPesan("Pesanan berhasil dibuat. Status: menunggu konfirmasi.");
   }
 
-  if (user === undefined) return <p className="p-8 text-center">Memuat...</p>;
+  if (user === undefined) return <p className="text-[#f3e9da]">Memuat...</p>;
   if (user === null) return <Navigate to="/login" replace />;
 
-  const input = "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2";
+  const input =
+    "mt-1 w-full rounded-sm border border-[#c9b393] bg-[#faf5ea] px-3 py-2 text-sm normal-case tracking-normal text-[#3d2a24] outline-none focus:border-[#7a1a20]";
+  const label = "block font-mono text-xs uppercase tracking-widest text-[#8a6f62]";
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-10">
-      <form onSubmit={kirim} className="space-y-4 rounded-2xl bg-white p-8 shadow">
-        <h1 className="text-2xl font-bold">Buat pesanan</h1>
-
-        <label className="block">
+    <div>
+      <h1 className="font-judul text-3xl font-bold italic text-[#f3e9da]">Buat Pesanan</h1>
+      <p className="mt-1 font-mono text-xs uppercase tracking-widest text-[#d9b8ab]">
+        Pilih paket, jadwal, dan lokasi sesi
+      </p>
+      <form onSubmit={kirim} className="mt-5 max-w-md space-y-4 rounded-sm bg-[#e8dcc4] p-5 shadow-xl">
+        <label className={label}>
           Paket
           <select required value={idPaket} onChange={(e) => setIdPaket(e.target.value)} className={input}>
             <option value="">Pilih paket</option>
@@ -91,10 +95,10 @@ export default function BuatPesanan() {
           </select>
         </label>
 
-        <label className="block">
-          Jadwal
+        <label className={label}>
+          Jadwal Tersedia
           <select required value={idJadwal} onChange={(e) => setIdJadwal(e.target.value)} className={input}>
-            <option value="">Pilih jadwal</option>
+            <option value="">Pilih tanggal dan jam</option>
             {jadwal.map((j) => (
               <option key={j.id_jadwal} value={j.id_jadwal}>
                 {formatTanggal(j.tanggal)}, {j.jam_mulai.slice(0, 5)} sampai {j.jam_selesai.slice(0, 5)}
@@ -103,20 +107,20 @@ export default function BuatPesanan() {
           </select>
         </label>
 
-        <label className="block">
-          Lokasi
-          <input required value={lokasi} onChange={(e) => setLokasi(e.target.value)} className={input} />
+        <label className={label}>
+          Lokasi Sesi
+          <input required placeholder="Contoh: Taman Kencana, Bogor" value={lokasi} onChange={(e) => setLokasi(e.target.value)} className={input} />
         </label>
 
         <button
           disabled={mengirim}
-          className="w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white disabled:opacity-60"
+          className="cursor-pointer rounded-sm bg-[#7a1a20] px-5 py-2 font-mono text-xs font-bold uppercase tracking-widest text-[#f3e9da] disabled:opacity-60"
         >
-          {mengirim ? "Mengirim..." : "Buat pesanan"}
+          {mengirim ? "Mengirim..." : "Kirim Pesanan"}
         </button>
 
-        {pesan && <p role="status" className="text-center text-slate-600">{pesan}</p>}
+        {pesan && <p role="status" className="font-mono text-xs text-[#7a1a20]">{pesan}</p>}
       </form>
-    </main>
+    </div>
   );
 }

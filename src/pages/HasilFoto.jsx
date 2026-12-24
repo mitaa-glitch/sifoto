@@ -36,27 +36,36 @@ export default function HasilFoto() {
     muat();
   }, [idSaya]);
 
-  if (loading) return <p className="p-8 text-slate-500">Memuat...</p>;
+    if (loading) return <p className="text-[#f3e9da]">Memuat...</p>;
   if (!session) return <Navigate to="/login" replace />;
 
   return (
-    <main className="mx-auto max-w-2xl space-y-4 px-4 py-10">
-      <h1 className="text-2xl font-bold">Hasil foto</h1>
-      {pesan && <p role="status" className="text-red-600">{pesan}</p>}
-      {!pesan && hasil === null && <p className="text-slate-500">Memuat...</p>}
-      {hasil?.length === 0 && <p className="text-slate-500">Hasil edit belum tersedia.</p>}
+    <div className="space-y-4">
+      <div>
+        <h1 className="font-judul text-3xl font-bold italic text-[#f3e9da]">Hasil Foto</h1>
+        <p className="mt-1 font-mono text-xs uppercase tracking-widest text-[#d9b8ab]">
+          Klik foto untuk membuka ukuran penuh
+        </p>
+      </div>
+      {pesan && <p role="status" className="text-[#ffb4b4]">{pesan}</p>}
+      {!pesan && hasil === null && <p className="text-[#d9b8ab]">Memuat...</p>}
+      {hasil?.length === 0 && (
+        <p className="rounded-sm border border-dashed border-[#d9b8ab]/60 px-4 py-10 text-center font-judul italic text-[#d9b8ab]">
+          Hasil edit belum tersedia.
+        </p>
+      )}
 
       {hasil?.map((h) => (
-        <article key={h.id_hasil_edit} className="space-y-2 rounded-2xl bg-white p-6 shadow">
-          <h2 className="font-semibold">Paket {h.paket}</h2>
+        <article key={h.id_hasil_edit} className="space-y-3 rounded-sm bg-[#F5F4F0] p-5 text-[#3d2a24] shadow-xl">
+          <h2 className="font-judul text-xl font-bold italic text-[#7a1a20]">Paket {h.paket}</h2>
           {h.url && (
-            <a href={h.url} target="_blank" rel="noreferrer">
-              <img src={h.url} alt="Hasil edit" className="max-h-96 w-full rounded-lg object-contain" />
+            <a href={h.url} target="_blank" rel="noreferrer" className="block">
+              <img src={h.url} alt="Hasil edit" className="max-h-96 w-full object-contain" />
             </a>
           )}
-          {h.catatan_edit && <p className="text-slate-600">Catatan: {h.catatan_edit}</p>}
+          {h.catatan_edit && <p className="font-mono text-sm">Catatan: {h.catatan_edit}</p>}
         </article>
       ))}
-    </main>
+    </div>
   );
 }
