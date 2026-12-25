@@ -1,7 +1,7 @@
 const foto = [
-  ["📷", "-rotate-6"],
-  ["🎓", "-translate-y-4 rotate-3"],
-  ["💍", "-rotate-3 translate-y-2"],
+  ["/paket/basic.jpg", "object-left", "-rotate-6"],
+  ["/paket/wisuda.jpg", "object-center", "-translate-y-4 rotate-3"],
+  ["/paket/prewedding.jpg", "object-[90%_center]", "-rotate-3 translate-y-2"],
 ];
 
 export default function AuthLayout({ children }) {
@@ -13,11 +13,13 @@ export default function AuthLayout({ children }) {
           Masuk untuk memesan sesi foto, memantau pembayaran, dan menerima hasil edit dalam satu tempat.
         </p>
         <div className="mt-8 flex justify-center pb-4">
-          {foto.map(([ikon, gaya]) => (
-            <div key={ikon} className={`-mx-2 bg-[#fffdf2] p-2 pb-6 shadow-xl ${gaya}`}>
-              <div className="flex h-24 w-20 items-center justify-center bg-gradient-to-br from-[#d2b090] to-[#5a302c] text-2xl sm:w-24">
-                {ikon}
-              </div>
+          {foto.map(([src, posisi, gaya]) => (
+            <div key={src} className={`-mx-2 bg-[#fffdf2] p-2 pb-6 shadow-xl ${gaya}`}>
+              <img
+                src={src}
+                alt="Contoh hasil foto"
+                className={`h-20 w-24 object-cover sm:h-24 sm:w-32 ${posisi}`}
+              />
             </div>
           ))}
         </div>
